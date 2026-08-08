@@ -408,24 +408,24 @@ class Service {
 		}
 		else {
 							
-			// Is this an OQL query? 
+			// Is this an OQL query?
 			// Other possibilities: Integer (ID); Array of one or more fields and their values.
-			if(is_string($aInput['key']) == true) {
-					
-				// Dealing with an OQL query. 
+			if(isset($aInput['key']) == true && is_string($aInput['key']) == true) {
+
+				// Dealing with an OQL query.
 				// Generic: SELECT UserRequest
 				// Specific: SELECT UserRequest WHERE ...
 				if(preg_match('/SELECT (.*?)(?: |$)/', $aInput['key'], $aMatches)) {
-					
+
 					return $aMatches[1];
 
-				}					
-			} 
-			
+				}
+			}
+
 		}
-		
-		throw new Exception(sprintf('Error: Unable to derive the iTop class name. The class was not explicitly defined, nor in the key: %1$s', $aInput['key']));
-		
+
+		throw new Exception(sprintf('Error: Unable to derive the iTop class name. The class was not explicitly defined, nor in the key: %1$s', $aInput['key'] ?? '(not set)'));
+
 	}
 	
 	/**
