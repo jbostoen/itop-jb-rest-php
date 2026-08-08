@@ -279,10 +279,10 @@ class Service {
 		];
 
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $aPostData);
-		
+
 		$this->Trace('Url: %1$s', $this->sUrl);
 		$this->Trace('Request:');
-		$this->Trace(json_encode($aPostData, JSON_PRETTY_PRINT));
+		$this->Trace(json_encode(['auth_pwd' => '***'] + $aPostData, JSON_PRETTY_PRINT));
 		$this->Trace('cURL Start execution.');
 		
 		// Execute
