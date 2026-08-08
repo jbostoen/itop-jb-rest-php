@@ -42,7 +42,7 @@ require('vendor/autoload.php');
 
 use JeffreyBostoen\iTopRestService\Service;
 
-$oService = new iTopRest('user', 'pwd', 'http://localhost/itop/web/webservices/rest.php');
+$oService = new Service('http://localhost/itop/web/webservices/rest.php', 'user', 'pwd');
 
 // Fetch objects of type "Person".
 $oResponse = $oService->Get([
@@ -56,7 +56,7 @@ foreach($oResponse->results as $sId => $aData) {
 }
 
 // Create new Person.
-$oResponse->Create([
+$oService->Create([
 	'class' => 'Person',
 	'fields' => [
 		'org_id' => 1,
@@ -67,7 +67,7 @@ $oResponse->Create([
 ]);
 
 // Update Person.
-$oResponse->Update([
+$oService->Update([
 	'class' => 'Person',
 	'key' => 1, // Id of Person, or OQL string
 	'fields' => [
@@ -77,7 +77,7 @@ $oResponse->Update([
 ]);
 
 // Delete person.
-$oResponse->Delete([
+$oService->Delete([
 	'class' => 'Person',
 	'key' => 'SELECT Person WHERE first_name = "John" AND name = "Smith"', // Id of Person, or OQL string
 	'comment' => 'Some comment about the deletion',
