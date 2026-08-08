@@ -37,6 +37,11 @@ class Service {
 	 * @var bool $bSkipCertificateCheck For development purposes. Skips SSL/TLS checks.
 	 */
 	private $bSkipCertificateCheck = false;
+
+	/**
+	 * @var int $iTimeout Maximum number of seconds to wait for the cURL request (connection and transfer) to complete.
+	 */
+	private $iTimeout = 30;
 	
 	/**
 	 * @var bool $bSupportBasicAuth When enabled, this service will authenticate using Basic Auth.
@@ -101,6 +106,20 @@ class Service {
 	public function SetSkipCertificateCheck(bool $bValue) : Service {
 
 		$this->bSkipCertificateCheck = $bValue;
+		return $this;
+
+	}
+
+	/**
+	 * Sets the maximum number of seconds to wait for the cURL request (connection and transfer) to complete.
+	 *
+	 * @param int $iTimeout
+	 *
+	 * @return Service This service.
+	 */
+	public function SetTimeout(int $iTimeout) : Service {
+
+		$this->iTimeout = $iTimeout;
 		return $this;
 
 	}
@@ -257,7 +276,9 @@ class Service {
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 		curl_setopt($ch, CURLOPT_URL, $this->sUrl);
-		
+		curl_setopt($ch, CURLOPT_TIMEOUT, $this->iTimeout);
+		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, $this->iTimeout);
+
 		// To support BasicAuth:
 		if($this->bSupportBasicAuth == true) {
 			curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
@@ -287,16 +308,22 @@ class Service {
 		
 		// Execute
 		$sResult = curl_exec($ch);
-		
+		$iCurlErrno = curl_errno($ch);
+		$sCurlError = curl_error($ch);
+
 		$this->Trace('cURL HTTP status code: %1$s', curl_getinfo($ch, CURLINFO_HTTP_CODE));
 		$this->Trace('cURL Finished execution: %1$s', date('Y-m-d H:i:s'));
-		
+
 		// Closing
 		curl_close($ch);
 
 		$this->Trace('Response:');
 		$this->Trace($sResult);
-		
+
+		if($sResult === false) {
+			throw new Exception(sprintf('cURL error (%1$d): %2$s', $iCurlErrno, $sCurlError));
+		}
+
 		$oResponse = json_decode($sResult);
 
 		if($sResult == '' && $this->bSkipCertificateCheck == false) {
