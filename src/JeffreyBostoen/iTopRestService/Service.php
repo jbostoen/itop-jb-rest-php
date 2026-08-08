@@ -247,7 +247,7 @@ class Service {
 	 *
 	 * @throws Exception
 	 */		 
-	public function __construct($sUrl, $sUserLogin, $sPassword) {
+	public function __construct(string $sUrl, string $sUserLogin, string $sPassword) {
 		
 		$this->SetUrl($sUrl);
 		$this->SetUserLogin($sUserLogin);
@@ -674,7 +674,7 @@ class Service {
 	 * 
 	 * @return array
 	 */
-	public function GetObjectsAsArray(stdClass $oResponse, bool $bWithKeys) {
+	public function GetObjectsAsArray(stdClass $oResponse, bool $bWithKeys) : array {
 
 		if(property_exists($oResponse, 'objects') == false || $oResponse->objects === null) {
 			static::Trace('Objects as array: No objects. Returning empty array.');

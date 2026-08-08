@@ -20,9 +20,9 @@ use stdClass;
 class RestException extends Exception {
 
     /**
-     * @var array $oResponse The API response.
+     * @var stdClass|null $oResponse The API response.
      */
-    private $oResponse = [];
+    private ?stdClass $oResponse = null;
     
     /**
      * Construct method
@@ -45,34 +45,34 @@ class RestException extends Exception {
     /**
      * Returns detailed error information.
      *
-     * @return stdClass
+     * @return stdClass|null
      */
-    public function GetResponse() {
+    public function GetResponse() : ?stdClass {
 
         return $this->oResponse;
 
     }
-    
+
     /**
      * Returns JSON-encoded detailed error information.
      *
      * @return string
      */
-    public function GetResponseAsJSON() {
+    public function GetResponseAsJSON() : string {
 
         return json_encode($this->oResponse);
-        
+
     }
 
     /**
      * Generates an RestException from an iTop API REST/JSON response.
      *
      * @param stdClass $oResponse The API response.
-     * @param Exception $oPreviousException
-     * 
+     * @param Exception|null $oPreviousException
+     *
      * @return RestException
      */
-    public static function FromResponse(stdClass $oResponse, $oPreviousException = null) : RestException {
+    public static function FromResponse(stdClass $oResponse, ?Exception $oPreviousException = null) : RestException {
 
         return new RestException($oResponse->message, $oResponse->code, $oPreviousException, $oResponse);
 
