@@ -13,8 +13,8 @@
 		}
 	],
     "autoload": {
-        "psr-0": {
-            "AppName": "src/"
+        "psr-4": {
+            "JeffreyBostoen\\iTopRestService\\": "src/JeffreyBostoen/iTopRestService/"
         }
     }
 }
