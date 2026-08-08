@@ -32,7 +32,7 @@ class RestException extends Exception {
      * @param Exception $oPreviousException Previous exception.
      * @param stdClass $oResponse This should be the REST/JSON API response.
      */
-    public function __construct(string $sMessage, int $iCode = 0, Exception $oPreviousException = null, stdClass $oResponse = null) {
+    public function __construct(string $sMessage, int $iCode = 0, ?Exception $oPreviousException = null, ?stdClass $oResponse = null) {
         
         // make sure everything is assigned properly
         parent::__construct($sMessage, $iCode, $oPreviousException);
