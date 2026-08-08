@@ -349,14 +349,19 @@ class Service {
 	 * - data: The base64 encoded file.
 	 * - filename: The short file name (without path).
 	 * - mimetype: The MIME-type of the file.
-	 * ]; 
-	 */ 
+	 * ];
+	 *
+	 * @throws Exception If the file does not exist or can not be read.
+	 */
 	public function PrepareFile(string $sFileName) : array {
-		
-		$sFileName = $sFileName;
+
+		if(is_readable($sFileName) == false) {
+			throw new Exception(sprintf('Unable to read file: %1$s', $sFileName));
+		}
+
 		$sType = mime_content_type($sFileName);
 		$oData = file_get_contents($sFileName);
-		
+
 		return [
 			'data' => base64_encode($oData), // Warning: escape url_encode!
 			'filename' => basename($sFileName),
