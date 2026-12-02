@@ -429,7 +429,10 @@ class Service {
 
 		}
 
-		throw new Exception(sprintf('Error: Unable to derive the iTop class name. The class was not explicitly defined, nor in the key: %1$s', $aInput['key'] ?? '(not set)'));
+		$mKey = $aInput['key'] ?? '(not set)';
+		$sKeyForMessage = is_scalar($mKey) ? (string) $mKey : json_encode($mKey);
+
+		throw new Exception(sprintf('Error: Unable to derive the iTop class name. The class was not explicitly defined, nor in the key: %1$s', $sKeyForMessage));
 
 	}
 	

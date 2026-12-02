@@ -1,2 +1,4 @@
 /vendor
 /private
+/.phpunit.cache
+/.phpunit.result.cache

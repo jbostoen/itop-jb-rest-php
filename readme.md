@@ -98,3 +98,12 @@ Bypass SSL/TLS check:
 $oService->SetSkipCertificateCheck(true);
 ```
 
+## Running the tests
+
+```
+composer install
+composer test
+```
+
+The suite includes unit tests (no network needed) and integration tests that spin up PHP's built-in web server against a fake iTop REST/JSON endpoint (`tests/Fixtures/rest_endpoint.php`) to exercise the full request/response cycle without needing a real iTop instance.
+
